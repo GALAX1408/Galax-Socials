@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>! GALAX • Socials</title>
+  <meta name="description" content="All my socials, business contact, and ambient background experience." />
+  <meta name="theme-color" content="#07080d" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="! GALAX • Socials" />
+  <meta property="og:description" content="All my socials, channels, and business inquiries in one place." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="! GALAX • Socials" />
+  <meta name="twitter:description" content="All my socials, channels, and business inquiries in one place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background Layer: Fallback animated ambient canvas + background video/image -->
+  <div class="bg-stage" aria-hidden="true">
+    <canvas id="ambient-canvas"></canvas>
+    <img id="bg-image" alt="" />
+    <video id="bg-video" autoplay muted loop playsinline></video>
+    <div id="bg-overlay" class="bg-overlay"></div>
+  </div>
+
+  <!-- Hidden Audio Element -->
+  <audio id="bg-audio" loop preload="auto"></audio>
+
+  <!-- Click-to-Enter Gate (unlocks browser audio autoplay cleanly) -->
+  <div id="enter-gate" class="enter-gate" role="button" tabindex="0" aria-label="Click anywhere to enter site and start media">
+    <div class="enter-gate-inner">
+      <div class="enter-pulse"></div>
+      <p class="enter-title" id="enter-title">Click anywhere to enter</p>
+      <p class="enter-subtitle">Starts background video &amp; music</p>
+    </div>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <header class="top-bar">
+    <div class="status-pill" id="media-status-pill" title="Background media status">
+      <span class="status-dot"></span>
+      <span id="media-status-text">Ambient Mode</span>
+    </div>
+    <div class="top-actions">
+      <button id="share-site-btn" class="studio-trigger" type="button" aria-label="Share this page link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+        </svg>
+        <span>Share</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Card -->
+  <main class="stage">
+    <section class="profile-card" aria-label="Creator profile and social links">
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div class="avatar-wrap">
+          <img id="profile-avatar" class="avatar-img" src="" alt="Profile avatar" />
+          <div id="avatar-fallback" class="avatar-fallback" aria-hidden="true">YN</div>
+        </div>
+
+        <h1 id="profile-name" class="profile-name">Your Name</h1>
+        <p id="profile-tagline" class="profile-tagline">@yourhandle • Creator &amp; Developer</p>
+        <p id="profile-bio" class="profile-bio">
+          Welcome to my hub. Click any icon below to jump straight to my channel, profile, or business inbox.
+        </p>
+      </div>
+
+      <!-- Social App Icons Grid -->
+      <nav class="socials-section" aria-label="Social media accounts">
+        <div id="socials-grid" class="socials-grid"></div>
+      </nav>
+
+      <!-- Direct Business Mail Quick Bar -->
+      <div class="mail-bar" id="mail-bar">
+        <a id="mail-direct-link" class="mail-address-link" href="mailto:business@example.com">
+          <span class="mail-label">Business Inquiries</span>
+          <span id="mail-address-text" class="mail-address">business@example.com</span>
+        </a>
+        <button id="copy-mail-btn" class="icon-btn" type="button" title="Copy business email" aria-label="Copy business email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Integrated Background Music Player -->
+      <div class="music-player" id="music-player" aria-label="Background music player">
+        <button id="audio-play-btn" class="play-btn" type="button" aria-label="Play or pause background song" disabled>
+          <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.14v14l11-7-11-7z" />
+          </svg>
+          <svg id="pause-icon" class="hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+          </svg>
+        </button>
+
+        <div class="track-meta">
+          <div class="track-top">
+            <div class="track-titles">
+              <span id="track-title" class="track-title">No song configured</span>
+              <span id="track-artist" class="track-artist">Set audioUrl in config.js</span>
+            </div>
+            <div class="eq-bars" id="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="progress-row">
+            <span id="audio-current" class="time-text">0:00</span>
+            <input id="audio-seek" class="seek-slider" type="range" min="0" max="100" value="0" step="0.1" aria-label="Song progress" disabled />
+            <span id="audio-duration" class="time-text">0:00</span>
+          </div>
+        </div>
+
+        <div class="volume-wrap">
+          <button id="audio-mute-btn" class="icon-btn" type="button" aria-label="Mute or unmute song" title="Mute / Unmute">
+            <svg id="vol-high-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg id="vol-mute-icon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+          <input id="audio-volume" class="volume-slider" type="range" min="0" max="1" step="0.01" value="0.55" aria-label="Song volume" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
